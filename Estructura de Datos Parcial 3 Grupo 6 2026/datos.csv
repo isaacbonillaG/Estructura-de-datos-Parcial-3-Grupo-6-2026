@@ -1,0 +1,70 @@
+[NODOS]
+id,nombre,tipo,estado,region,departamento,capacidadMW,generacionMW,consumoKWh,costoOp,anio
+1,El Gurio,0,0,Andina,Cundinamarca,1000,850,0,45.0,1990
+2,Hidroituango,0,0,Andina,Antioquia,2400,1200,0,42.0,2022
+3,Central Chivor,0,0,Andina,Boyaca,996,800,0,44.0,1977
+4,Termoflores,1,0,Caribe,Atlantico,955,700,0,89.0,2000
+5,Parque Solar Urra,2,0,Andina,Cordoba,50,35,0,20.0,2021
+6,Parque Eolico Guajira,3,0,Caribe,La Guajira,200,150,0,18.0,2023
+7,Bogota,4,0,Andina,Cundinamarca,0,0,8500000,0,1538
+8,Medellin,4,0,Andina,Antioquia,0,0,4500000,0,1675
+9,Cali,4,0,Pacifico,Valle del Cauca,0,0,3500000,0,1536
+10,Barranquilla,4,0,Caribe,Atlantico,0,0,2500000,0,1629
+11,Valledupar,4,0,Caribe,Cesar,0,0,1200000,0,1851
+[ARISTAS]
+origen,destino,costo,capacidad,perdida,tipo,estado,anio
+1,7,0.0120,1200,2.1,Alta tension 500kV,0,1992
+2,8,0.0090,2400,1.8,Alta tension 500kV,0,2022
+3,7,0.0110,1000,2.3,Alta tension 230kV,0,1978
+4,10,0.0250,900,3.5,Alta tension 230kV,0,2001
+5,9,0.0180,100,1.2,Media tension 115kV,0,2021
+6,10,0.0150,250,2.0,Alta tension 230kV,0,2023
+6,11,0.0130,200,1.9,Alta tension 230kV,0,2023
+7,8,0.0200,500,4.0,Alta tension 230kV,0,1985
+8,9,0.0190,400,3.8,Alta tension 230kV,0,1988
+10,11,0.0160,300,2.5,Media tension 115kV,0,2005
+7,11,0.0220,350,4.5,Alta tension 230kV,0,2010
+[TRANSACCIONES_NODOS]
+idNodo,idTx,anio,mes,energiaKWh,costo,descripcion
+2,1,2023,1,720000,32400000,Generacion mensual
+2,2,2023,2,690000,31050000,Generacion mensual
+2,3,2024,1,850000,38250000,Generacion mensual
+2,4,2024,2,820000,36900000,Generacion mensual
+3,5,2023,1,580000,25520000,Generacion mensual
+3,6,2024,1,620000,27280000,Generacion mensual
+1,7,2023,1,620000,27900000,Generacion mensual
+1,8,2024,1,680000,30600000,Generacion mensual
+4,9,2023,1,510000,45390000,Generacion mensual
+4,10,2024,1,540000,48060000,Generacion mensual
+5,11,2023,1,25000,500000,Generacion solar mensual
+5,12,2024,1,28000,560000,Generacion solar mensual
+6,13,2023,1,108000,1944000,Generacion eolica mensual
+6,14,2024,1,115000,2070000,Generacion eolica mensual
+7,15,2023,1,6200000,496000000,Consumo mensual Bogota
+7,16,2023,6,5900000,472000000,Consumo mensual Bogota
+7,17,2024,1,6500000,520000000,Consumo mensual Bogota
+7,18,2025,1,6800000,544000000,Consumo mensual Bogota
+8,19,2023,1,3400000,272000000,Consumo mensual Medellin
+8,20,2024,1,3600000,288000000,Consumo mensual Medellin
+8,21,2025,1,3750000,300000000,Consumo mensual Medellin
+9,22,2023,1,2600000,208000000,Consumo mensual Cali
+9,23,2024,1,2750000,220000000,Consumo mensual Cali
+10,24,2023,1,1900000,152000000,Consumo mensual Barranquilla
+10,25,2024,1,2000000,160000000,Consumo mensual Barranquilla
+11,26,2023,1,870000,69600000,Consumo mensual Valledupar
+11,27,2024,1,920000,73600000,Consumo mensual Valledupar
+11,28,2025,1,960000,76800000,Consumo mensual Valledupar
+[TRANSACCIONES_ARISTAS]
+orig,dest,idTx,anio,mes,energiaKWh,costo,descripcion
+1,7,29,2023,1,600000,7200,Transmision El Gurio a Bogota
+1,7,30,2024,1,650000,7800,Transmision El Gurio a Bogota
+2,8,31,2023,1,700000,6300,Transmision Hidroituango a Medellin
+2,8,32,2024,1,820000,7380,Transmision Hidroituango a Medellin
+3,7,33,2023,1,560000,6160,Transmision Chivor a Bogota
+4,10,34,2023,1,490000,12250,Transmision Termoflores a Barranquilla
+6,11,35,2023,1,100000,1300,Transmision Eolico a Valledupar
+6,11,36,2024,1,110000,1430,Transmision Eolico a Valledupar
+7,8,37,2023,1,400000,8000,Interconexion Bogota-Medellin
+8,9,38,2023,1,350000,6650,Interconexion Medellin-Cali
+10,11,39,2024,1,250000,4000,Interconexion Barranquilla-Valledupar
+[FIN]
